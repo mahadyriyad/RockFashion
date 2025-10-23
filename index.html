@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RockFashion - Premium Shoe Store</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar-top fixed-top">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <!-- Logo -->
+                <a class="navbar-brand" href="#">Rock<span>Fashion</span></a>
+                
+                <!-- Search Bar (50% width) -->
+                <div class="search-container">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search shoes..." id="searchInput">
+                        <button class="btn btn-outline-primary" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Side Icons -->
+                <div class="d-flex align-items-center">
+                    <!-- Dark Mode Toggle -->
+                    <button class="btn btn-outline-secondary me-2 dark-mode-toggle" id="darkModeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <!-- Wishlist -->
+                    <button class="btn btn-outline-primary me-2" id="wishlistBtn">
+                        <i class="fas fa-heart"></i> <span class="badge bg-secondary" id="wishlistCount">0</span>
+                    </button>
+                    
+                    <!-- Cart -->
+                    <button class="btn btn-outline-primary me-2" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i> <span class="badge bg-secondary" id="cartCount">0</span>
+                    </button>
+                    
+                    <!-- User Account Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#registerModal">Register</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">My Account</a></li>
+                            <li><a class="dropdown-item" href="#">My Orders</a></li>
+                            <li><a class="dropdown-item" href="#">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bottom Navbar -->
+    <nav class="navbar-bottom" style="margin-top: 60px;">
+        <div class="container">
+            <ul class="nav justify-content-center">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#discounts">Discount</a></li>
+                <li class="nav-item"><a class="nav-link" href="#offers">Offer</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown">
+                        Categories
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#men">Men</a></li>
+                        <li><a class="dropdown-item" href="#women">Women</a></li>
+                        <li><a class="dropdown-item" href="#kids">Kids</a></li>
+                        <li><a class="dropdown-item" href="#elderly">Elderly</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <section id="home" class="hero-slider">
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1500&q=80');">
+            <div class="container">
+                <div class="hero-slide-content">
+                    <h2>Step Into Style & Comfort</h2>
+                    <p>Discover the perfect pair of shoes for every occasion. From casual sneakers to formal dress shoes, we have it all.</p>
+                    <button class="btn btn-hero">Shop Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');">
+            <div class="container">
+                <div class="hero-slide-content">
+                    <h2>Premium Quality Footwear</h2>
+                    <p>Experience the difference with our premium quality shoes crafted for comfort and durability.</p>
+                    <button class="btn btn-hero">Explore Collection</button>
+                </div>
+            </div>
+        </div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1460353581641-37baddab0fa2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');">
+            <div class="container">
+                <div class="hero-slide-content">
+                    <h2>Latest Trends & Styles</h2>
+                    <p>Stay ahead of fashion with our latest collection of trendy and stylish footwear.</p>
+                    <button class="btn btn-hero">View New Arrivals</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slider Navigation -->
+        <button class="slider-nav slider-prev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav slider-next">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <!-- Slider Dots -->
+        <div class="slider-dots">
+            <div class="slider-dot active"></div>
+            <div class="slider-dot"></div>
+            <div class="slider-dot"></div>
+        </div>
+    </section>
+
+    <!-- Most Selling Products Section -->
+    <section class="most-selling-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-9">
+                    <h2 class="section-title" data-aos="fade-up">Most Selling Products</h2>
+                    <div class="most-selling-grid" id="mostSellingProducts">
+                        <!-- Most selling products will be dynamically added here -->
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="sales-timer" data-aos="fade-left">
+                        <h3>Flash Sale Ends In</h3>
+                        <div class="timer-display">
+                            <div class="timer-unit">
+                                <div class="timer-value" id="days">00</div>
+                                <div class="timer-label">Days</div>
+                            </div>
+                            <div class="timer-unit">
+                                <div class="timer-value" id="hours">00</div>
+                                <div class="timer-label">Hours</div>
+                            </div>
+                            <div class="timer-unit">
+                                <div class="timer-value" id="minutes">00</div>
+                                <div class="timer-label">Minutes</div>
+                            </div>
+                            <div class="timer-unit">
+                                <div class="timer-value" id="seconds">00</div>
+                                <div class="timer-label">Seconds</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-light w-100">Shop Now</button>
+                        <div class="sales-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">1,250+</div>
+                                <div class="stat-label">Sold Today</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">15,689</div>
+                                <div class="stat-label">Total Sold</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Featured Products</h2>
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="featured-card">
+                        <div class="featured-badge badge-all">ALL</div>
+                        <div class="featured-card-img">
+                            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Classic White Sneakers">
+                        </div>
+                        <div class="featured-card-body">
+                            <h5 class="featured-card-title">Classic White Sneakers</h5>
+                            <p class="featured-card-text">Comfortable and stylish white sneakers perfect for everyday wear.</p>
+                            <div class="product-rating">
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(89)</span>
+                            </div>
+                            <div class="shoe-card-price">৳4,999 <del>৳6,999</del></div>
+                            <button class="btn btn-shoe view-product" data-id="1001">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="featured-card">
+                        <div class="featured-badge badge-new">NEW</div>
+                        <div class="featured-card-img">
+                            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Running Pro Shoes">
+                        </div>
+                        <div class="featured-card-body">
+                            <h5 class="featured-card-title">Running Pro Shoes</h5>
+                            <p class="featured-card-text">High-performance running shoes with advanced cushioning technology.</p>
+                            <div class="product-rating">
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-count">(124)</span>
+                            </div>
+                            <div class="shoe-card-price">৳7,999 <del>৳9,999</del></div>
+                            <button class="btn btn-shoe view-product" data-id="1002">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="featured-card">
+                        <div class="featured-card-img">
+                            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Formal Leather Shoes">
+                        </div>
+                        <div class="featured-card-body">
+                            <h5 class="featured-card-title">Formal Leather Shoes</h5>
+                            <p class="featured-card-text">Elegant leather shoes perfect for business and formal occasions.</p>
+                            <div class="product-rating">
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="rating-count">(67)</span>
+                            </div>
+                            <div class="shoe-card-price">৳12,999</div>
+                            <button class="btn btn-shoe view-product" data-id="1003">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Shop By Category</h2>
+            <div class="row">
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Men's Shoes">
+                        <div class="card-body">
+                            <h3>Men</h3>
+                            <p>Formal, Casual & Sports</p>
+                            <a href="#men" class="btn btn-outline-primary">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Women's Shoes">
+                        <div class="card-body">
+                            <h3>Women</h3>
+                            <p>Heels, Flats & More</p>
+                            <a href="#women" class="btn btn-outline-primary">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Kids' Shoes">
+                        <div class="card-body">
+                            <h3>Kids</h3>
+                            <p>Comfortable & Durable</p>
+                            <a href="#kids" class="btn btn-outline-primary">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Elderly Shoes">
+                        <div class="card-body">
+                            <h3>Elderly</h3>
+                            <p>Comfort & Support</p>
+                            <a href="#elderly" class="btn btn-outline-primary">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Filters -->
+    <section class="py-3 bg-light">
+        <div class="container">
+            <div class="filter-section" data-aos="fade-up">
+                <div class="row">
+                    <div class="col-md-3">
+                        <h5>Filter by Price</h5>
+                        <div class="progress-section">
+                            <div class="progress-label">
+                                <span>৳0</span>
+                                <span>৳20,000</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                            </div>
+                            <input type="range" class="form-range mt-2" min="0" max="20000" value="15000" id="priceRange">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <h5>Filter by Size</h5>
+                        <div class="size-options">
+                            <span class="size-option">6</span>
+                            <span class="size-option">7</span>
+                            <span class="size-option">8</span>
+                            <span class="size-option">9</span>
+                            <span class="size-option">10</span>
+                            <span class="size-option">11</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <h5>Sort by</h5>
+                        <select class="form-select" id="sortSelect">
+                            <option value="popular">Popularity</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest First</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <h5>Brand</h5>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="brand1">
+                            <label class="form-check-label" for="brand1">Apex</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="brand2">
+                            <label class="form-check-label" for="brand2">Bata</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="brand3">
+                            <label class="form-check-label" for="brand3">Servis</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section with Left Sidebar -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Left Sidebar Categories -->
+                <div class="col-lg-3 mb-4">
+                    <div class="categories-sidebar" data-aos="fade-right">
+                        <h3 class="categories-title">📋 Categories</h3>
+                        <ul class="categories-list">
+                            <li class="category-item active">
+                                <span class="category-icon">👟</span>
+                                <span class="category-name">All Products</span>
+                                <span class="category-count">150</span>
+                            </li>
+                            <li class="category-item">
+                                <span class="category-icon">👞</span>
+                                <span class="category-name">Men's Shoes</span>
+                                <span class="category-count">45</span>
+                            </li>
+                            <li class="category-item">
+                                <span class="category-icon">👠</span>
+                                <span class="category-name">Women's Shoes</span>
+                                <span class="category-count">52</span>
+                            </li>
+                            <li class="category-item">
+                                <span class="category-icon">🧒</span>
+                                <span class="category-name">Kids' Shoes</span>
+                                <span class="category-count">28</span>
+                            </li>
+                            <li class="category-item">
+                                <span class="category-icon">🏃‍♂️</span>
+                                <span class="category-name">Sports</span>
+                                <span class="category-count">35</span>
+                            </li>
+                            <li class="category-item">
+                                <span class="category-icon">👔</span>
+                                <span class="category-name">Formal</span>
+                                <span class="category-count">22</span>
+                            </li>
+                            <li class="category-item">
+                                <span class="category-icon">👕</span>
+                                <span class="category-name">Casual</span>
+                                <span class="category-count">40</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="col-lg-9">
+                    <div class="products-grid" id="all-products">
+                        <!-- Products will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men's Section -->
+    <section id="men" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Men's Collection</h2>
+            <div class="row" id="men-shoes">
+                <!-- Men's shoes will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Women's Section -->
+    <section id="women" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Women's Collection</h2>
+            <div class="row" id="women-shoes">
+                <!-- Women's shoes will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Kids Section -->
+    <section id="kids" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Kids' Collection</h2>
+            <div class="row" id="kids-shoes">
+                <!-- Kids' shoes will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Elderly Section -->
+    <section id="elderly" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Elderly Collection</h2>
+            <div class="row" id="elderly-shoes">
+                <!-- Elderly shoes will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Us" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="about-content">
+                        <h2>About RockFashion</h2>
+                        <p>Founded in 2010, RockFashion has been providing high-quality footwear for everyone. Our mission is to combine style, comfort, and affordability in every pair of shoes we offer.</p>
+                        <p>We work with the best manufacturers worldwide to ensure that our customers receive only premium quality products. With over 10,000 satisfied customers, we take pride in our exceptional service.</p>
+                        <p>Whether you're looking for formal shoes for a special occasion, comfortable sneakers for everyday wear, or specialized footwear for specific needs, RockFashion has you covered.</p>
+                        <button class="btn btn-primary">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Customer Reviews</h2>
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h5>Amazing Comfort!</h5>
+                        <p>"I've never worn more comfortable shoes. The arch support is perfect for my long work days."</p>
+                        <p><strong>- Sarah J.</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <h5>Great Quality</h5>
+                        <p>"The shoes have held up perfectly after 6 months of daily use. Definitely worth the price."</p>
+                        <p><strong>- Michael T.</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h5>Fast Shipping</h5>
+                        <p>"Ordered on Monday, received on Wednesday. The shoes fit perfectly and look even better in person."</p>
+                        <p><strong>- Jessica L.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Owner Section -->
+    <section id="owner" class="owner-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Meet Our Founder</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6" data-aos="fade-up">
+                    <div class="owner-card">
+                        <div class="owner-img">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="John Doe">
+                        </div>
+                        <div class="owner-info">
+                            <h3>John Doe</h3>
+                            <p class="text-muted">Founder & CEO</p>
+                            <p>John founded RockFashion with a vision to revolutionize the shoe industry. With over 15 years of experience in footwear design and retail, he leads our team with passion and expertise.</p>
+                            <div class="social-links">
+                                <a href="#" class="text-primary me-3"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="text-primary me-3"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-primary me-3"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="text-primary"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loyalty Program Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Loyalty Program</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="loyalty-card">
+                        <h3 class="text-center">RockFashion Rewards</h3>
+                        <p class="text-center">Join our loyalty program and earn points with every purchase!</p>
+                        <div class="row text-center mt-4">
+                            <div class="col-md-4">
+                                <h4>100 Points</h4>
+                                <p>Sign up bonus</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4>1 Point/৳10</h4>
+                                <p>Earn on every purchase</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4>Redeem Points</h4>
+                                <p>Get discounts on future purchases</p>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="btn btn-light">Join Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discount Section -->
+    <section id="discounts" class="discount-section">
+        <div class="container">
+            <h2 class="section-title text-white" data-aos="fade-up">Special Discounts</h2>
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="discount-card">
+                        <div class="discount-percent">30% OFF</div>
+                        <div class="discount-text">On All Running Shoes</div>
+                        <button class="btn btn-light">Shop Now</button>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="discount-card">
+                        <div class="discount-percent">BUY 1 GET 1</div>
+                        <div class="discount-text">On Selected Casual Shoes</div>
+                        <button class="btn btn-light">Shop Now</button>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="discount-card">
+                        <div class="discount-percent">50% OFF</div>
+                        <div class="discount-text">On First Purchase</div>
+                        <button class="btn btn-light">Shop Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section id="offers" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Special Offers</h2>
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Flash Sale</h5>
+                            <p class="card-text">Up to 70% off on selected items. Limited time offer!</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Ends in 2 days</small>
+                                <a href="#" class="btn btn-primary">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Student Discount</h5>
+                            <p class="card-text">Get 15% off on all products with valid student ID.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Valid until Dec 2023</small>
+                                <a href="#" class="btn btn-primary">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Frequently Asked Questions</h2>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            What is your return policy?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            We offer a 30-day return policy for unworn items in original packaging. Returns are free for customers in Bangladesh.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            How long does shipping take?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Standard shipping takes 3-5 business days within Bangladesh. Express shipping is available for delivery within 1-2 business days.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Do you offer width options?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, many of our shoes are available in multiple width options. Check the product details for available widths.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>RockFashion</h5>
+                    <p>Your one-stop destination for premium footwear. We offer the latest trends in shoes for men, women, kids, and elderly.</p>
+                    <div class="social-links mt-4">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#men">Men</a></li>
+                        <li><a href="#women">Women</a></li>
+                        <li><a href="#kids">Kids</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5>Categories</h5>
+                    <ul class="footer-links">
+                        <li><a href="#men">Men's Shoes</a></li>
+                        <li><a href="#women">Women's Shoes</a></li>
+                        <li><a href="#kids">Kids' Shoes</a></li>
+                        <li><a href="#elderly">Elderly Shoes</a></li>
+                        <li><a href="#discounts">Discounts</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Shoe Street, Dhaka, Bangladesh</p>
+                    <p><i class="fas fa-phone me-2"></i> +880 1234 567890</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@rockfashion.com</p>
+                    <div class="mt-4">
+                        <h6>Newsletter</h6>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                            <button class="btn btn-primary">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="mb-0">&copy; 2023 RockFashion. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- NEW FEATURES ELEMENTS -->
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4>Shopping Cart</h4>
+            <button class="btn-close" id="closeCart"></button>
+        </div>
+        <div id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+            <p class="text-center">Your cart is empty</p>
+        </div>
+        
+        <!-- Promo Code Section -->
+        <div class="promo-section">
+            <h6>Apply Promo Code</h6>
+            <div class="input-group mb-2">
+                <input type="text" class="form-control" placeholder="Enter promo code" id="promoCode">
+                <button class="btn btn-outline-primary" id="applyPromo">Apply</button>
+            </div>
+            <div id="promoMessage" class="small"></div>
+        </div>
+        
+        <!-- Payment Methods -->
+        <div class="mt-3">
+            <h6>Payment Methods</h6>
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="payment-method">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <div class="payment-method">
+                    <span>bkash</span>
+                </div>
+                <div class="payment-method">
+                    <span>Nagad</span>
+                </div>
+                <div class="payment-method">
+                    <span>Rocket</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-auto">
+            <div class="d-flex justify-content-between mb-3">
+                <strong>Total:</strong>
+                <strong id="cartTotal">৳0.00</strong>
+            </div>
+            <button class="btn btn-primary w-100" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Newsletter Popup -->
+    <div class="newsletter-popup" id="newsletterPopup">
+        <button class="btn-close position-absolute top-0 end-0 m-2" id="closeNewsletter"></button>
+        <h5>Stay Updated!</h5>
+        <p>Subscribe to our newsletter for exclusive deals and new arrivals.</p>
+        <div class="input-group mt-3">
+            <input type="email" class="form-control" placeholder="Your email address">
+            <button class="btn btn-primary">Subscribe</button>
+        </div>
+        <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" id="dontShowAgain">
+            <label class="form-check-label small" for="dontShowAgain">
+                Don't show this again
+            </label>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-btn" id="chatbotToggle">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <span>RockFashion Assistant</span>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    Hello! How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message...">
+                <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Checkout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Checkout Steps -->
+                    <div class="checkout-steps">
+                        <div class="checkout-step step-active">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Shipping</div>
+                        </div>
+                        <div class="checkout-step">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Payment</div>
+                        </div>
+                        <div class="checkout-step">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Confirmation</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <!-- Checkout Form -->
+                        <div class="col-lg-8">
+                            <!-- Shipping Address -->
+                            <div class="checkout-form-section">
+                                <h4>Shipping Address</h4>
+                                
+                                <!-- Address Selection -->
+                                <div class="mb-4">
+                                    <h6>Select Address</h6>
+                                    <div class="address-card selected">
+                                        <div class="address-header">
+                                            <span class="address-type">Home</span>
+                                            <span class="address-default">Default</span>
+                                        </div>
+                                        <p>John Doe<br>123 Main Street, Apt 4B<br>Dhaka 1212, Bangladesh<br>Phone: +880 1234 567890</p>
+                                    </div>
+                                    <div class="address-card">
+                                        <div class="address-header">
+                                            <span class="address-type">Office</span>
+                                        </div>
+                                        <p>John Doe<br>456 Business Avenue, Floor 5<br>Dhaka 1216, Bangladesh<br>Phone: +880 1234 567891</p>
+                                    </div>
+                                    <button class="btn btn-outline-primary mt-2" data-bs-toggle="modal" data-bs-target="#addAddressModal">
+                                        <i class="fas fa-plus"></i> Add New Address
+                                    </button>
+                                </div>
+                                
+                                <!-- Shipping Method -->
+                                <div class="mb-4">
+                                    <h6>Shipping Method</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="shippingMethod" id="standardShipping" checked>
+                                        <label class="form-check-label" for="standardShipping">
+                                            Standard Delivery (3-5 business days) - Free
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="shippingMethod" id="expressShipping">
+                                        <label class="form-check-label" for="expressShipping">
+                                            Express Delivery (1-2 business days) - ৳200
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Contact Information -->
+                                <div class="mb-4">
+                                    <h6>Contact Information</h6>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="firstName" class="form-label">First Name</label>
+                                            <input type="text" class="form-control" id="firstName" value="John" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="lastName" class="form-label">Last Name</label>
+                                            <input type="text" class="form-control" id="lastName" value="Doe" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" value="john.doe@example.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone" class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" id="phone" value="+880 1234 567890" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between">
+                                    <button class="btn btn-outline-secondary">Back to Cart</button>
+                                    <button class="btn btn-primary" id="continueToPayment">Continue to Payment</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Method (Initially Hidden) -->
+                            <div class="checkout-form-section" id="paymentSection" style="display: none;">
+                                <h4>Payment Method</h4>
+                                
+                                <!-- Payment Options -->
+                                <div class="mb-4">
+                                    <div class="payment-method-card selected">
+                                        <div class="payment-method-header">
+                                            <div class="payment-icon">
+                                                <i class="fas fa-credit-card"></i>
+                                            </div>
+                                            <div class="payment-name">Credit/Debit Card</div>
+                                        </div>
+                                        <div class="payment-details">
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label for="cardNumber" class="form-label">Card Number</label>
+                                                    <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label for="cardName" class="form-label">Name on Card</label>
+                                                    <input type="text" class="form-control" id="cardName" placeholder="John Doe" required>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label for="expiryDate" class="form-label">Expiry Date</label>
+                                                    <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" required>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="cvv" class="form-label">CVV</label>
+                                                    <input type="text" class="form-control" id="cvv" placeholder="123" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="payment-method-card">
+                                        <div class="payment-method-header">
+                                            <div class="payment-icon">
+                                                <i class="fas fa-mobile-alt"></i>
+                                            </div>
+                                            <div class="payment-name">bKash</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="payment-method-card">
+                                        <div class="payment-method-header">
+                                            <div class="payment-icon">
+                                                <i class="fas fa-wallet"></i>
+                                            </div>
+                                            <div class="payment-name">Cash on Delivery</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between">
+                                    <button class="btn btn-outline-secondary" id="backToShipping">Back to Shipping</button>
+                                    <button class="btn btn-primary" id="placeOrder">Place Order</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Order Summary -->
+                        <div class="col-lg-4">
+                            <div class="order-summary">
+                                <h4>Order Summary</h4>
+                                <div id="checkoutOrderSummary">
+                                    <!-- Order items will be added here dynamically -->
+                                </div>
+                                <div class="summary-item">
+                                    <span>Subtotal</span>
+                                    <span id="checkoutSubtotal">৳0.00</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Shipping</span>
+                                    <span id="checkoutShipping">৳0.00</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Tax</span>
+                                    <span id="checkoutTax">৳0.00</span>
+                                </div>
+                                <div class="summary-total">
+                                    <span>Total</span>
+                                    <span id="checkoutTotal">৳0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Address Modal -->
+    <div class="modal fade" id="addAddressModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Address</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addAddressForm">
+                        <div class="form-group mb-3">
+                            <label for="addressType" class="form-label">Address Type</label>
+                            <select class="form-select" id="addressType">
+                                <option value="home">Home</option>
+                                <option value="office">Office</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-row mb-3">
+                            <div class="form-group">
+                                <label for="newFirstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="newFirstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newLastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="newLastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="streetAddress" class="form-label">Street Address</label>
+                            <input type="text" class="form-control" id="streetAddress" required>
+                        </div>
+                        <div class="form-row mb-3">
+                            <div class="form-group">
+                                <label for="city" class="form-label">City</label>
+                                <input type="text" class="form-control" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="postalCode" class="form-label">Postal Code</label>
+                                <input type="text" class="form-control" id="postalCode" required>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="country" class="form-label">Country</label>
+                            <select class="form-select" id="country">
+                                <option value="bangladesh">Bangladesh</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="newPhone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="newPhone" required>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="setAsDefault">
+                            <label class="form-check-label" for="setAsDefault">
+                                Set as default address
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveAddress">Save Address</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Modal -->
+    <div class="modal fade location-modal" id="locationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Our Location</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>RockFashion Store</strong></p>
+                    <p>123 Shoe Street, Dhaka, Bangladesh</p>
+                    <p>Phone: +880 1234 567890</p>
+                    <p>Email: info@rockfashion.com</p>
+                    <div id="map" style="height: 300px; background: #f1f1f1; border-radius: 10px; margin-top: 20px; display: flex; align-items: center; justify-content: center;">
+                        <p class="text-muted">Map would be displayed here</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Get Directions</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal fade quick-view-modal" id="quickViewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="quickViewTitle">Product Quick View</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="image-zoom">
+                                <img src="" alt="" id="quickViewImage" class="img-fluid rounded">
+                            </div>
+                            <div class="product-gallery mt-3">
+                                <img src="" alt="" class="gallery-thumb active">
+                                <img src="" alt="" class="gallery-thumb">
+                                <img src="" alt="" class="gallery-thumb">
+                                <img src="" alt="" class="gallery-thumb">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 id="quickViewName"></h4>
+                            <div class="product-rating">
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(42 reviews)</span>
+                            </div>
+                            <div class="shoe-card-price" id="quickViewPrice"></div>
+                            <p id="quickViewDescription"></p>
+                            
+                            <div class="product-stock stock-high">
+                                <i class="fas fa-check-circle"></i> In Stock
+                            </div>
+                            
+                            <div class="product-sku">
+                                SKU: <span id="quickViewSKU">RF-001</span>
+                            </div>
+                            
+                            <div class="size-guide">
+                                <h6>Select Size:</h6>
+                                <div class="size-options">
+                                    <span class="size-option">6</span>
+                                    <span class="size-option">7</span>
+                                    <span class="size-option active">8</span>
+                                    <span class="size-option">9</span>
+                                    <span class="size-option">10</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <h6>Select Color:</h6>
+                                <div class="customizer-options">
+                                    <div class="customizer-option active" style="background-color: #000;"></div>
+                                    <div class="customizer-option" style="background-color: #3a86ff;"></div>
+                                    <div class="customizer-option" style="background-color: #ff006e;"></div>
+                                    <div class="customizer-option" style="background-color: #8338ec;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="product-counter mt-3">
+                                <span>Quantity:</span>
+                                <button class="counter-btn minus">-</button>
+                                <input type="number" class="counter-input" value="1" min="1" max="10">
+                                <button class="counter-btn plus">+</button>
+                            </div>
+                            
+                            <div class="d-grid gap-2 mt-4">
+                                <button class="btn btn-primary">Add to Cart</button>
+                                <button class="btn btn-outline-primary">Add to Wishlist</button>
+                            </div>
+                            
+                            <div class="product-share mt-3">
+                                <span>Share:</span>
+                                <div class="share-btn"><i class="fab fa-facebook-f"></i></div>
+                                <div class="share-btn"><i class="fab fa-twitter"></i></div>
+                                <div class="share-btn"><i class="fab fa-whatsapp"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="modal fade quick-view-modal" id="productDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productDetailsTitle">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="product-details-image">
+                                <img src="" alt="" id="productDetailsImage" class="img-fluid rounded">
+                            </div>
+                            <div class="product-details-thumbs">
+                                <img src="" alt="" class="product-details-thumb active">
+                                <img src="" alt="" class="product-details-thumb">
+                                <img src="" alt="" class="product-details-thumb">
+                                <img src="" alt="" class="product-details-thumb">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h2 id="productDetailsName"></h2>
+                            <div class="product-details-rating">
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(42 reviews)</span>
+                            </div>
+                            <div class="product-details-price" id="productDetailsPrice"></div>
+                            <p class="product-details-description" id="productDetailsDescription"></p>
+                            
+                            <div class="product-stock stock-high">
+                                <i class="fas fa-check-circle"></i> In Stock
+                            </div>
+                            
+                            <div class="size-guide">
+                                <h6>Select Size:</h6>
+                                <div class="size-options">
+                                    <span class="size-option">6</span>
+                                    <span class="size-option">7</span>
+                                    <span class="size-option active">8</span>
+                                    <span class="size-option">9</span>
+                                    <span class="size-option">10</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <h6>Select Color:</h6>
+                                <div class="customizer-options">
+                                    <div class="customizer-option active" style="background-color: #000;"></div>
+                                    <div class="customizer-option" style="background-color: #3a86ff;"></div>
+                                    <div class="customizer-option" style="background-color: #ff006e;"></div>
+                                    <div class="customizer-option" style="background-color: #8338ec;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="product-counter mt-3">
+                                <span>Quantity:</span>
+                                <button class="counter-btn minus">-</button>
+                                <input type="number" class="counter-input" value="1" min="1" max="10">
+                                <button class="counter-btn plus">+</button>
+                            </div>
+                            
+                            <div class="product-details-actions">
+                                <button class="btn btn-primary add-to-cart-details">Add to Cart</button>
+                                <button class="btn btn-outline-primary">Add to Wishlist</button>
+                            </div>
+                            
+                            <div class="product-details-meta">
+                                <div class="product-details-meta-item">
+                                    <span class="product-details-meta-label">SKU:</span>
+                                    <span id="productDetailsSKU">RF-001</span>
+                                </div>
+                                <div class="product-details-meta-item">
+                                    <span class="product-details-meta-label">Category:</span>
+                                    <span id="productDetailsCategory">Sneakers</span>
+                                </div>
+                                <div class="product-details-meta-item">
+                                    <span class="product-details-meta-label">Tags:</span>
+                                    <span>Men, Casual, Comfort</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal fade" id="orderConfirmationModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body order-confirmation">
+                    <div class="order-confirmation-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 class="order-confirmation-title">Order Confirmed!</h2>
+                    <p class="order-confirmation-text">Thank you for your purchase. Your order has been successfully placed and will be processed shortly.</p>
+                    
+                    <div class="order-details">
+                        <h3 class="order-details-title">Order Summary</h3>
+                        <div id="orderSummary">
+                            <!-- Order items will be added here dynamically -->
+                        </div>
+                        <div class="order-details-total">
+                            <span>Total:</span>
+                            <span id="orderTotal">৳0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <p>You will receive an email confirmation shortly. For any questions, contact our customer service.</p>
+                        <button class="btn btn-primary me-3" data-bs-dismiss="modal">Continue Shopping</button>
+                        <button class="btn btn-outline-primary">Track Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade auth-modal" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login to Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <div class="forgot-password">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" data-bs-dismiss="modal">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-3">Login</button>
+                    </form>
+                    
+                    <div class="social-login">
+                        <button class="social-btn">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button class="social-btn">
+                            <i class="fab fa-facebook-f"></i> Facebook
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <p>Don't have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Register here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade auth-modal" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create an Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="registerName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="registerName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="registerEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="registerPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerConfirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="registerConfirmPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">I agree to the Terms and Conditions</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Register</button>
+                    </form>
+                    
+                    <div class="social-login">
+                        <button class="social-btn">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button class="social-btn">
+                            <i class="fab fa-facebook-f"></i> Facebook
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <p>Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade auth-modal" id="forgotPasswordModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Reset Your Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="forgotPasswordForm">
+                        <div class="mb-3">
+                            <label for="forgotEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="forgotEmail" required>
+                            <div class="form-text">We'll send a password reset link to your email.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Send Reset Link</button>
+                    </form>
+                    
+                    <div class="text-center mt-3">
+                        <p>Remember your password? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
